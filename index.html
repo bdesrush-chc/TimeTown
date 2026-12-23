@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>時光小鎮｜小小建築師</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>時光小鎮 2.0｜建設・生產・貿易</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f3df;color:#234641;font: bold 17px system-ui,sans-serif}header,footer,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{padding:10px 3%;background:#fffced}h1,h2,p{margin:4px 0 10px}h1{font-size:27px;margin:0;letter-spacing:3px}small{font-size:14px;color:#52685f}.grow{flex:1}button,input,select{font:inherit;color:inherit;border-radius:13px;border:2px solid #d7ddc9;background:#fffef6;padding:9px;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{border-color:#e79c37}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}.primary,.chosen{background:#13695b;color:white;border-color:#13695b}.primary{box-shadow:0 4px #094b40;padding:12px 20px}.badge{background:#ffecaf;padding:8px 12px;border-radius:24px}main{display:grid;grid-template-columns:1fr 330px}section{background:#79d6db;position:relative;display:grid;place-items:center;min-width:0}canvas{width:100%;max-height:calc(100dvh - 130px);aspect-ratio:10/7;cursor:pointer;display:block}aside{padding:16px;background:#faf5df;display:flex;flex-direction:column;gap:10px}nav button{flex:1;padding:8px 2px}#jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#jobs button{font-size:17px;padding:8px 1px}#jobs b{display:block;font-size:28px}#info{background:#fffdf2;border-radius:16px;padding:13px;line-height:1.7}#n{width:72px;text-align:center}#status{position:absolute;top:12px;background:#163f40ed;color:white;border-radius:30px;padding:9px 18px;max-width:96%;text-align:center}dialog{width:min(475px,96%);background:#fffbed;color:inherit;border:0;border-radius:22px;padding:20px}dialog::backdrop{background:#103538a8}dialog input{width:83px;text-align:center;padding:6px;font-size:22px}table{width:100%;text-align:right;font-size:21px;border-collapse:collapse;margin:8px 0}td{padding:4px 10px}td:first-child{font-size:16px;text-align:left}td:nth-child(2){color:#176bab}td:nth-child(3){color:#a85314}tr.line{border-top:2px solid #31564f}#hint{background:#e6f2dc;padding:10px;border-radius:12px;line-height:1.7}#feedback{color:#a23c1d;margin:10px 0}#hint input{width:65px}#bar{height:8px;background:#ffbd4a;position:absolute;bottom:0;left:0}footer{font-size:14px}footer button{padding:6px} [hidden]{display:none!important}
 @media(max-width:850px){main{grid-template-columns:1fr}canvas{max-height:49dvh}aside{padding:10px;gap:7px}#jobs{grid-template-columns:repeat(4,1fr)}#jobs button{font-size:14px}#jobs b{font-size:21px}#info{padding:7px 10px}header{gap:5px}h1{font-size:21px}header small{display:none}#status{top:3px;font-size:14px;padding:5px 10px}body{font-size:16px}}
@@ -46,18 +46,70 @@ nav button,#minus,#plus,#n,#go,#skip{padding:4px}#jobs button{padding:1px 0}
 #jobs b{display:none}#info{padding:2px 6px}
 }
 @media(max-width:350px){h1{font-size:16px}#slot,#more,.badge{font-size:12px}dialog{padding:10px}dialog input{width:67px}}
+#chapter{background:#145f55;color:white;padding:7px 10px}
+#picks,#shop{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#shop{grid-template-columns:repeat(3,1fr)}
+#shop button,#picks button{padding:7px 1px;font-size:15px}
+#order,#guide,details{border-radius:13px;background:#fffdf4;padding:10px;line-height:1.7}
+#guide{background:#ecf5e3;margin:5px 0;line-height:2.6}
+#guide table{line-height:1.2}
+#method{margin-top:7px}
+#method button{font-size:15px}
+summary{cursor:pointer;color:#176759}
+#message{color:#a33418}
+#answer,#form{background:#ffefc3;border-radius:14px;padding:10px;margin:10px 0}
+#answer:before{content:'答案　'}
+#deliver{width:100%}
+#desk input{width:69px;font-size:19px}
+.card{display:block;text-align:left;margin:10px 0;width:100%;padding:13px 10px}
+.card small{display:block;padding-left:2.6em;margin-top:5px}
+.card:hover{background:#fff2ca}
+#work{background:linear-gradient(#fff6dc,#e4f1df)}
+#work button:focus-visible{outline:3px solid #d88321}
+dialog{padding:15px}
+dialog input:focus{outline:3px solid #e48b22}
+#board:not([hidden]){background:#e9f4ef;padding:6px;border-radius:10px}
+@media(max-width:900px){header h1{display:none}#chapter{font-size:14px;padding:5px}#score{font-size:13px;padding:5px}}
+@media(max-height:740px),(orientation:portrait){
+#note{display:none}#picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#picks button{font-size:14px;padding:6px 0}#order{font-size:15px;line-height:1.4;padding:5px}
+#work .primary{padding:8px 1px;font-size:15px}
+}
+@media(max-height:440px){#picks{grid-template-columns:repeat(3,minmax(0,1fr))}#picks button{padding:3px 0;font-size:13px}#order{line-height:1.25;font-size:14px}}
+@media(max-width:360px){#score{font-size:12px}#slot{max-width:75px}#desk input{width:57px}#answer:before{content:''}}
+@media(min-width:720px) and (max-height:800px){
+#desk[open],#calc[open]{width:min(850px,96vw);display:grid;grid-template-columns:1.12fr 1fr;gap:7px 14px;align-content:start}
+dialog>.row,dialog>p{grid-column:1/-1}
+#aid,#board,#help{grid-column:1}
+#desk form,#calc form{grid-column:2;grid-row:3/span 2;align-self:start;margin:0}
+}
 </style>
-<header><h1>時光小鎮</h1><small>第一章　小小建築師</small><span class=grow></span><select id=slot aria-label="選擇存檔"></select><span id=score class=badge></span><button id=more aria-label="更多操作" aria-expanded="false">☰</button></header>
+<header><h1>時光小鎮</h1><button id=chapter onclick="homeMenu()">🏡 建設 ▾</button><span class=grow></span><select id=slot aria-label="選擇存檔"></select><span id=score class=badge></span><button id=more aria-label="更多操作" aria-expanded="false">☰</button></header>
 <main><section><canvas id=map width=1600 height=1120 aria-label="小鎮地圖，可點選草地，也可使用自動選地"></canvas><div id=status role=status></div><div id=bar></div></section>
-<aside><nav id=tabs></nav><div id=jobs></div><div id=info></div>
+<aside id=construction><nav id=tabs></nav><div id=jobs></div><div id=info></div>
 <div class=row><span class=grow>建造數量</span><button id=minus aria-label="減少">－</button><input id=n aria-label="建造數量" type=number min=1 max=21><button id=plus aria-label="增加">＋</button></div>
 <button id=go class=primary>估算工期，準備開工</button><button id=skip hidden>快轉到完工 »</button>
-<small id=tip>點草地可換位置。只有一支施工隊，蓋完一座才蓋下一座。</small></aside></main>
+<small id=tip>點草地可換位置。只有一支施工隊，蓋完一座才蓋下一座。</small></aside><aside id=work hidden><div id=picks></div><div id=order></div><button class=primary id=action onclick="openOrder()"></button><small id=note></small></aside></main>
 <footer><span id=save class=grow></span><button id=night>☾ 夜景</button><button id=undo>撤回上次</button><button id=reset>重建本鎮</button></footer>
 <dialog id=calc><div class=row><h2 class=grow>工程估價單</h2><button onclick="calc.close()" aria-label="關閉">✕</button></div><p id=title></p>
 <button id=help>＋ 打開直式計算板</button><div id=board hidden></div>
 <form id=form><p style="margin-top:14px">總工期</p><div class=row><input id=a inputmode=numeric aria-label="總工期大單位" maxlength=4><span id=u></span><input id=b inputmode=numeric aria-label="總工期小單位" maxlength=4><span id=v></span></div>
 <div id=feedback role=status></div><button class=primary style="width:100%">確認工期，開始施工</button></form></dialog>
+<dialog id=home aria-label="選章與商店">
+<div class=row><h2 class=grow>時光小鎮 <small>2.0</small></h2><button onclick="$('home').close()" aria-label="關閉">✕</button></div>
+<p id=summary></p>
+<button class=card onclick="enter(0)">🏡　第一章　小小建築師<small>蓋房子 · 時間 × 整數　126–129 頁</small></button>
+<button class=card onclick="enter(1)">🏭　第二章　生產大亨<small>做商品 · 平均每箱多久？　130–132 頁</small></button>
+<button class=card onclick="enter(2)">🚢　番外篇　遠洋貿易<small>送貨出港 · 最多幾批？　133 頁</small></button>
+<p>海灣商店 <small>永久裝飾，不占土地</small></p><div id=shop></div>
+</dialog>
+<dialog id=desk aria-label="委託計算板">
+<div class=row><h2 class=grow>委託單</h2><button onclick="$('desk').close()" aria-label="關閉">✕</button></div>
+<p id=prompt></p>
+<details open id=aid><summary>計算板 · 可收合</summary><nav id=method></nav><div id=guide></div>
+<button onclick="checkGuide()">檢查步驟</button></details>
+<form onsubmit="event.preventDefault();completeOrder()"><div id=answer></div><p id=message role=status></p><button class=primary id=deliver></button></form>
+</dialog>
 <script>
 const $=s=>document.getElementById(s),ctx=$('map').getContext('2d'),data=[
 ['民宅','🏡',2,4,5,0],['工坊','🏭',4,9,6,0],['農田','🌾',5,2,9,0],['哨塔','🏰',3,14,7,0],
@@ -66,7 +118,7 @@ let lots=[],historyList=[],id=0,start=0,plan=[],busy=false,dark=false,progress=0
 for(let i=0;i<9;i++)for(let j=0;j<9;j++)if(i!=4&&j!=4)lots.push({i,j,x:500+(i-j)*49,y:120+(i+j)*30})
 for(let i=1;i<=8;i++)slot.add(new Option('小鎮 '+i,i))
 const key=()=>'timeTown1-'+slot.value,occupied=()=>historyList.flatMap(h=>h.cells),free=()=>lots.map((_,i)=>i).filter(i=>!occupied().includes(i));
-function load(){try{historyList=JSON.parse(localStorage.getItem(key())||'[]')}catch{historyList=[];stored=false}start=free()[0];choose(0)}
+function load(){readTown();try{historyList=JSON.parse(localStorage.getItem(key())||'[]')}catch{historyList=[];stored=false}start=free()[0];choose(0);if(mode){job=0;panel()}}
 function persist(){try{localStorage.setItem(key(),JSON.stringify(historyList))}catch{stored=false}}
 function choose(k){id=k;n.value=data[k][4];refresh()}
 function refresh(){
@@ -81,20 +133,20 @@ score.textContent='🪙 '+occupied().length*10+'　★ Lv.'+(1+Math.floor(occupi
 go.disabled=!Number.isInteger(count)||count<1||count>Math.min(21,f.length)
 $('status').textContent=go.disabled?'空地 '+f.length+' 格，每批可蓋 1～21 座':done==4?'★ 四份委託都完成了！自由擴建吧':'已選 '+count+' 格草地 · 點地圖換位置'
 save.textContent=(stored?'本機自動存檔':'無法存檔，請勿關閉')+'　空地 '+f.length+' / 64　每座 +10 金幣'
-undo.disabled=!historyList.length
+wallet();if(mode)panel()
 }
 slot.onchange=load;n.oninput=refresh;minus.onclick=()=>{n.value=Math.max(1,+n.value-1);refresh()};plus.onclick=()=>{n.value=Math.min(21,+n.value+1);refresh()}
-undo.onclick=()=>{historyList.pop();persist();refresh()};reset.onclick=()=>{if(confirm('清空目前這座小鎮？其他小鎮會保留。')){historyList=[];persist();load()}}
+undo.onclick=()=>{historyList.pop();persist();refresh()};reset.onclick=()=>{if(confirm('清空本鎮全部建築、商品、金幣和收藏？其他小鎮會保留。')){historyList=[];town=blank();writeTown();persist();load()}}
 night.onclick=()=>{dark=!dark;night.textContent=dark?'☀ 日景':'☾ 夜景'}
-$('map').onclick=e=>{if(busy)return;let z=e.target.getBoundingClientRect(),k=free().find(i=>Math.abs((e.clientX-z.left)*1000/z.width-lots[i].x)/49+Math.abs((e.clientY-z.top)*700/z.height-lots[i].y)/30<1);if(k!=null){start=k;refresh()}}
+$('map').onclick=e=>{if(busy||mode)return;let z=e.target.getBoundingClientRect(),k=free().find(i=>Math.abs((e.clientX-z.left)*1000/z.width-lots[i].x)/49+Math.abs((e.clientY-z.top)*700/z.height-lots[i].y)/30<1);if(k!=null){start=k;refresh()}}
 let A,B,R,H,L,C,D,U,V
 function field(k,label){return '<input maxlength=4 inputmode=numeric id="'+k+'" aria-label="'+label+'">'}
 go.onclick=()=>{
 let [s,e,x,y,,g]=data[id],q=plan.length;[U,V,R]=units[g];H=x*q;L=y*q;C=Math.floor(L/R);D=L%R;A=H+C;B=D
 $('title').textContent=e+' '+s+'　'+x+U+y+V+' × '+q+' 座'
-u.textContent=U;v.textContent=V;a.value=b.value=feedback.textContent='';board.hidden=true;help.textContent='＋ 打開直式計算板'
+u.textContent=U;v.textContent=V;a.value=b.value=feedback.textContent='';board.hidden=false;help.textContent='－ 收起直式計算板'
 board.innerHTML='<table><tr><td></td><td>'+U+'</td><td>'+V+'</td></tr><tr><td></td><td>'+x+'</td><td>'+y+'</td></tr><tr><td>×</td><td></td><td>'+q+'</td></tr><tr class=line><td>分開乘</td><td>'+field('h',U)+'</td><td>'+field('l',V)+'</td></tr></table><div id=hint>先算 '+y+' × '+q+'，再算 '+x+' × '+q+'。</div><button id=check>檢查直式</button>'
-$('check').onclick=step;calc.showModal()
+$('check').onclick=step;calc.showModal();calc.scrollTop=0
 }
 help.onclick=()=>{board.hidden=!board.hidden;help.textContent=board.hidden?'＋ 打開直式計算板':'－ 收起直式計算板'}
 const ok=(el,k)=>/^\d+$/.test(el.value.trim())&&+el.value==k
@@ -145,7 +197,7 @@ if(busy)plan.forEach((k,i)=>{let z=progress*plan.length-i;if(z>0)things.push({..
 for(let i=0;i<6;i++){let p=Math.sin(t/5100+i*6.83)*193;things.push({x:500+p,y:360+(i%2?1:-1)*p*30/49,k:-1,z:i})}
 things.sort((a,b)=>a.y-b.y).forEach(({x,y,k,z})=>{if(k>=0)build(x,y,k,z,shade>.4);else{oval(x,y,8,3,'#0003');y+=Math.sin(t/110+z)*2;rect(x-5,y-13,10,12,z%2?'#327fa4':'#db5842');oval(x,y-16,6,6,'#ffcd99');oval(x,y-20,8,4,'#8d502e')}})
 for(let i=0;i<10;i++)for(let s of [-1,1])pine(500+s*(i*45+20),635-i*27,.5+i%3*.12)
-if(shade){rect(0,0,1000,700,'rgba(26,32,100,'+shade*.51+')');for(let o of things)if([0,1,3,4,5].includes(o.k)&&o.z==1)oval(o.x+10,o.y-2,4,5,'rgba(255,221,94,'+shade+')')}
+harbor(t);if(shade){rect(0,0,1000,700,'rgba(26,32,100,'+shade*.51+')');for(let o of things)if([0,1,3,4,5].includes(o.k)&&o.z==1)oval(o.x+10,o.y-2,4,5,'rgba(255,221,94,'+shade+')')}
 }
 if(typeof document.addEventListener==='function'){
 const menu=document.querySelector('footer')
@@ -155,5 +207,117 @@ menu.classList.toggle('open',show)
 $('more').setAttribute('aria-expanded',String(show))
 })
 }
-load();requestAnimationFrame(frame)
+// 第一章的土地紀錄保持原格式。新章節另存，舊版也能讀取土地。
+let mode=0,job=0,town,activeTask,route=0,lastEvent=-10000,eventMode=0
+const orders=[
+ ['🧸','布偶',2,15,12,3,0],['🌷','紙花',2,29,3,7,4],
+ ['🥐','麵包',1,12,24,8,5],['⚙️','齒輪',1,8,0,5,1],
+ ['🌾','稻米',0,8,4,7,2],['🪵','木雕',0,10,8,8,6],
+ ['🍯','蜂蜜',1,32,48,4,7],['🏮','燈籠',1,11,0,6,3],
+ ['🧺','竹籃',0,29,11,7,1],['🍓','草莓',0,37,2,5,2]]
+// 航線、總時間、每批時間、統一單位、單批報酬
+const ships=[
+ ['🌙','月灣','20時24分','1時42分',1224,102,'分',6],
+ ['🐚','貝殼港','1日','1時30分',1440,90,'分',5],
+ ['🐬','海豚島','1時','2分30秒',3600,150,'秒',4],
+ ['⛰️','山城','19日6時','22時',462,22,'時',5]]
+const prizes=[['⛵','紅帆船',80],['🗼','燈塔',180],['🎈','熱氣球',300]]
+const blank=()=>({coins:0,stock:0,done:[],ports:[],items:[]})
+function readTown(){town=blank();try{Object.assign(town,JSON.parse(localStorage.getItem(key()+'-harbor')||'{}'))}catch{stored=false}}
+function writeTown(){try{localStorage.setItem(key()+'-harbor',JSON.stringify(town))}catch{stored=false}}
+function money(){return occupied().length*10+town.coins}
+function wallet(){
+score.textContent='🪙 '+money()+' · Lv.'+(1+Math.floor(occupied().length/6))
+undo.disabled=busy||!historyList.length||money()<10*(historyList.at(-1)?.cells.length||0)
+if(!stored)save.textContent='本機無法儲存，請勿關閉'
+}
+function enter(k){
+if(busy)return
+mode=k;job=0;$('home').close();$('work').hidden=!k;$('construction').hidden=!!k
+$('chapter').textContent=['🏡 建設 ▾','🏭 生產 ▾','🚢 貿易 ▾'][mode]
+refresh();if(mode)panel()
+}
+function homeMenu(){
+if(busy)return
+$('summary').textContent='小鎮 '+slot.value+'　🪙 '+money()+'　📦 '+town.stock+' 箱'
+$('shop').innerHTML=prizes.map(([e,s,p],i)=>'<button onclick="buy('+i+')" '+(town.items.includes(i)||money()<p?'disabled':'')+'>'+e+' '+s+'<br>'+(town.items.includes(i)?'已收藏':'🪙 '+p)+'</button>').join('')
+$('home').showModal()
+}
+function buy(i){if(town.items.includes(i)||money()<prizes[i][2])return;town.coins-=prizes[i][2];town.items.push(i);writeTown();wallet();$('home').close();$('status').textContent='新地標登場！'+prizes[i][1]}
+function pick(i){job=i;panel()}
+function panel(){
+plan=[];wallet()
+const prod=mode==1,list=prod?orders:ships,done=prod?town.done:town.ports
+$('status').textContent='📦 庫存 '+town.stock+' 箱　·　'+(prod?'完成委託 ':'開通航線 ')+done.length+' / '+list.length
+$('picks').innerHTML=list.map(([e,s],i)=>'<button class="'+(job==i?'chosen':'')+'" onclick="pick('+i+')">'+e+' '+s+(done.includes(i)?' ✓':'')+'</button>').join('')
+let [e,s,g,x,y,q,k]=list[job],built=historyList.some(h=>h.id===k)
+if(prod){
+const [u,v]=units[g]
+activeTask={g,x,y,q,k,bonus:built?15:0,question:e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'，平均每箱要多久？'}
+$('order').innerHTML='<small>生產紀錄 · '+(built?data[k][0]+'加成 +15':'借用鎮公所設備')+'</small><br>'+e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'<br>平均每箱要多久？'
+$('action').textContent='核對工時　+'+q+' 箱 · 🪙 '+(25+activeTask.bonus)
+}else{
+activeTask={total:y,each:q,unit:k,price:list[job][7],question:e+' '+s+' · 離港前還有 '+g+'，每批裝貨要 '+x+'。最多能裝幾批？'}
+$('order').innerHTML='<small>前往'+s+' · 每批 🪙 '+activeTask.price+'</small><br>離港前還有 '+g+'，每批裝貨要 '+x+'。最多能裝幾批？'
+$('action').textContent='安排裝船 · 每批可加賣 1 箱'
+}
+$('note').textContent=prod?'每箱貨都能帶到港口加賣。蓋好'+data[k][0]+'能增加收入。':'港口備有基本貨物。每加賣一箱小鎮商品，多賺 5 枚金幣。'
+}
+function solve(){
+const {g,x,y,q,total,each}=activeTask
+if(mode==2)return [total/each]
+let r=units[g][2],w=(x%q)*r+y
+return [Math.floor(x/q),w/q]
+}
+function openOrder(){
+route=0
+$('prompt').textContent=activeTask.question
+$('method').hidden=mode==2
+$('answer').innerHTML=mode==1?units[activeTask.g].slice(0,2).map((s,i)=>field('out'+i,'平均'+s)+s).join(' '):field('out0','可裝批數')+' 批'
+$('deliver').textContent=mode==1?'確認工時，商品入庫':'確認批數，出港！'
+$('aid').open=true;guidance(0);$('desk').showModal();$('desk').scrollTop=0
+}
+let values=[]
+function guidance(which){
+route=which;values=[]
+const {g,x,y,q,total,each,unit}=activeTask
+function box(v,label){let i=values.length;values.push([v,label]);return field('in'+i,label)}
+let html=''
+if(mode==2){
+html='<small>'+['1 時＝60 分','1 日＝24 時，1 時＝60 分','1 時＝3600 秒，1 分＝60 秒','1 日＝24 時'][job]+'</small><br>① 剩餘時間 ＝ '+box(total,'剩餘時間')+unit+'<br>② 每批時間 ＝ '+box(each,'每批時間')+unit+'<br>③ 剩餘時間 ÷ 每批時間'
+}else{
+let [u,v,r]=units[g],rem=x%q,w=rem*r+y,z=x*r+y
+$('method').innerHTML=['直式分配','先換成'+v].map((s,i)=>'<button class="'+(which==i?'chosen':'')+'" onclick="guidance('+i+')">'+s+'</button>').join('')
+if(which)html=x+' × '+r+' ＋ '+y+' ＝ '+box(z,'換成'+v)+v+'<br>÷ '+q+' ＝ '+box(z/q,'每箱'+v)+v+'<br>再除以 '+r+'，商是'+u+'，餘數是'+v+'。'
+else html='<small>先算'+u+'，剩下的換成'+v+'。1'+u+'＝'+r+v+'</small><table><tr><td></td><td>'+u+'</td><td>'+v+'</td></tr><tr><td></td><td>'+box(Math.floor(x/q),'商的'+u)+'</td><td>'+box(w/q,'商的'+v)+'</td></tr><tr><td>'+q+'</td><td style="border:solid 2px;border-width:2px 0 0 2px">'+x+'</td><td style="border-top:2px solid">'+y+'</td></tr></table>'+x+' ÷ '+q+' 剩 '+box(rem,'剩餘'+u)+u+'<br>剩下的'+u+'數 × '+r+' ＋ '+y+' ＝ '+box(w,'合計'+v)+v+'<br>把合計的'+v+'再除以 '+q+'，填回上方。'
+}
+$('guide').innerHTML=html;$('message').textContent=''
+}
+function checkGuide(){
+for(let i of (mode==1&&!route?[0,2,3,1]:values.map((_,i)=>i))){
+if(!ok($('in'+i),values[i][0])){$('message').textContent='再看看「'+values[i][1]+'」這一格。';$('in'+i).focus();return}}
+$('message').textContent='計算正確！請填下方答案。';$('out0').focus()
+}
+function completeOrder(){
+let sol=solve()
+if(!sol.every((v,i)=>ok($('out'+i),v))){$('message').textContent=mode==1?'檢查大單位的餘數換算，再除以箱數。':'請先換成相同單位，再用總時間除以每批時間。';return}
+let bonus=0,text='',list=mode==1?town.done:town.ports
+if(!list.includes(job))list.push(job)
+if(mode==1){bonus=25+activeTask.bonus;town.stock+=activeTask.q;text=orders[job][1]+'入庫 +'+activeTask.q+' 箱'}
+else{let used=Math.min(town.stock,sol[0]);town.stock-=used;bonus=sol[0]*activeTask.price+used*5;text='出港 '+sol[0]+' 批 · 加賣 '+used+' 箱'}
+town.coins+=bonus;writeTown();$('desk').close();panel();lastEvent=performance.now();eventMode=mode
+$('status').textContent=text+'　🪙 +'+bonus
+}
+function harbor(t){
+let dt=(t-lastEvent)/1000,has=i=>town.items.includes(i)
+if(mode==2||has(0)||eventMode==2&&dt<4){
+c.save();c.translate(825+(eventMode==2&&dt<4?dt*65:0),152+Math.sin(t/450)*4)
+oval(0,2,56,7,'#aff5ec');poly('#784936',-49,-11,49,-11,32,4,-30,4);rect(-3,-83,5,73,'#594033');poly(has(0)?'#ef664c':'#fff4c7',-7,-81,-7,-18,-43,-18);poly('#ffd466',6,-68,39,-18,6,-18);c.restore()}
+if(has(1)){oval(157,158,50,15,'#718b84');poly('#fff6d6',135,153,146,85,166,85,178,153);rect(140,112,33,15,'#dd6040');rect(141,76,31,21,'#ffcb49');poly('#ce443b',131,76,182,76,156,54)}
+if(has(2)){let x=782+Math.sin(t/4500)*125;oval(x,535,31,37,'#e85450');oval(x,535,14,37,'#ffcf61');rect(x-9,572,18,13,'#884625')}
+if(mode==1){let spot=historyList.find(h=>h.id==activeTask.k),p=spot?lots[spot.cells[0]]:{x:500,y:390};c.font='36px sans-serif';c.fillText(orders[job][0],p.x-18,p.y-70+4*Math.sin(t/370))}
+if(dt<3){c.font='34px sans-serif';for(let i=0;i<7;i++)c.fillText(eventMode==1?'📦':'🪙',370+i*42,360-dt*82+Math.sin(i)*22)}
+}
+
+load();homeMenu();requestAnimationFrame(frame)
 </script></html>
