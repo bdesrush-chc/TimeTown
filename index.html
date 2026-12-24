@@ -83,6 +83,14 @@ dialog>.row,dialog>p{grid-column:1/-1}
 #aid,#board,#help{grid-column:1}
 #desk form,#calc form{grid-column:2;grid-row:3/span 2;align-self:start;margin:0}
 }
+#guide .math{line-height:1.5;text-align:center;font-size:19px;font-weight:bold}
+#guide .math input{border:2px solid #ba6600;background:#fff9db;width:62px}
+#guide .math button{background:#14695e;color:white;margin:5px}
+#guide .trail{font-size:15px;line-height:1.6;color:#315149;text-align:center}
+#guide table{margin:auto;width:100%;font-size:22px;text-align:center}
+#guide td{width:40%;padding:3px}#guide td:first-child{width:20%}
+#guide .now{background:#ffdc88;border-radius:8px}
+#guide .math small{display:block;font-size:15px;color:#9c401a}
 </style>
 <header><h1>時光小鎮</h1><button id=chapter onclick="homeMenu()">🏡 建設 ▾</button><span class=grow></span><select id=slot aria-label="選擇存檔"></select><span id=score class=badge></span><button id=more aria-label="更多操作" aria-expanded="false">☰</button></header>
 <main><section><canvas id=map width=1600 height=1120 aria-label="小鎮地圖，可點選草地，也可使用自動選地"></canvas><div id=status role=status></div><div id=bar></div></section>
@@ -96,10 +104,10 @@ dialog>.row,dialog>p{grid-column:1/-1}
 <form id=form><p style="margin-top:14px">總工期</p><div class=row><input id=a inputmode=numeric aria-label="總工期大單位" maxlength=4><span id=u></span><input id=b inputmode=numeric aria-label="總工期小單位" maxlength=4><span id=v></span></div>
 <div id=feedback role=status></div><button class=primary style="width:100%">確認工期，開始施工</button></form></dialog>
 <dialog id=home aria-label="選章與商店">
-<div class=row><h2 class=grow>時光小鎮 <small>2.0</small></h2><button onclick="$('home').close()" aria-label="關閉">✕</button></div>
+<div class=row><h2 class=grow>時光小鎮 <small>2.1</small></h2><button onclick="$('home').close()" aria-label="關閉">✕</button></div>
 <p id=summary></p>
 <button class=card onclick="enter(0)">🏡　第一章　小小建築師<small>蓋房子 · 時間 × 整數　126–129 頁</small></button>
-<button class=card onclick="enter(1)">🏭　第二章　生產大亨<small>做商品 · 平均每箱多久？　130–132 頁</small></button>
+<button class=card onclick="enter(1)">🏭　第二章　生產大亨<small>做商品，升級小鎮　130–132 頁</small></button>
 <button class=card onclick="enter(2)">🚢　番外篇　遠洋貿易<small>送貨出港 · 最多幾批？　133 頁</small></button>
 <p>海灣商店 <small>永久裝飾，不占土地</small></p><div id=shop></div>
 </dialog>
@@ -195,9 +203,9 @@ let things=[]
 for(let item of historyList)for(let k of item.cells)things.push({...lots[k],k:item.id,z:1})
 if(busy)plan.forEach((k,i)=>{let z=progress*plan.length-i;if(z>0)things.push({...lots[k],k:id,z:Math.min(1,z)})})
 for(let i=0;i<6;i++){let p=Math.sin(t/5100+i*6.83)*193;things.push({x:500+p,y:360+(i%2?1:-1)*p*30/49,k:-1,z:i})}
-things.sort((a,b)=>a.y-b.y).forEach(({x,y,k,z})=>{if(k>=0)build(x,y,k,z,shade>.4);else{oval(x,y,8,3,'#0003');y+=Math.sin(t/110+z)*2;rect(x-5,y-13,10,12,z%2?'#327fa4':'#db5842');oval(x,y-16,6,6,'#ffcd99');oval(x,y-20,8,4,'#8d502e')}})
+things.sort((a,b)=>a.y-b.y).forEach(({x,y,k,z})=>{if(k>=0)upgrade(x,y,k,z,shade>.4,t);else{oval(x,y,8,3,'#0003');y+=Math.sin(t/110+z)*2;rect(x-5,y-13,10,12,z%2?'#327fa4':'#db5842');oval(x,y-16,6,6,'#ffcd99');oval(x,y-20,8,4,'#8d502e')}})
 for(let i=0;i<10;i++)for(let s of [-1,1])pine(500+s*(i*45+20),635-i*27,.5+i%3*.12)
-harbor(t);if(shade){rect(0,0,1000,700,'rgba(26,32,100,'+shade*.51+')');for(let o of things)if([0,1,3,4,5].includes(o.k)&&o.z==1)oval(o.x+10,o.y-2,4,5,'rgba(255,221,94,'+shade+')')}
+harbor(t);festival(t);if(shade){rect(0,0,1000,700,'rgba(26,32,100,'+shade*.51+')');for(let o of things)if([0,1,3,4,5].includes(o.k)&&o.z==1)oval(o.x+10,o.y-2,4,5,'rgba(255,221,94,'+shade+')')}
 }
 if(typeof document.addEventListener==='function'){
 const menu=document.querySelector('footer')
@@ -222,8 +230,8 @@ const ships=[
  ['🐬','海豚島','1時','2分30秒',3600,150,'秒',4],
  ['⛰️','山城','19日6時','22時',462,22,'時',5]]
 const prizes=[['⛵','紅帆船',80],['🗼','燈塔',180],['🎈','熱氣球',300]]
-const blank=()=>({coins:0,stock:0,done:[],ports:[],items:[]})
-function readTown(){town=blank();try{Object.assign(town,JSON.parse(localStorage.getItem(key()+'-harbor')||'{}'))}catch{stored=false}}
+const blank=()=>({runs:{},coins:0,stock:0,done:[],ports:[],items:[]})
+function readTown(){town=blank();try{Object.assign(town,JSON.parse(localStorage.getItem(key()+'-harbor')||'{}'));for(let i of town.done)town.runs[i]??=1}catch{stored=false}}
 function writeTown(){try{localStorage.setItem(key()+'-harbor',JSON.stringify(town))}catch{stored=false}}
 function money(){return occupied().length*10+town.coins}
 function wallet(){
@@ -250,18 +258,21 @@ plan=[];wallet()
 const prod=mode==1,list=prod?orders:ships,done=prod?town.done:town.ports
 $('status').textContent='📦 庫存 '+town.stock+' 箱　·　'+(prod?'完成委託 ':'開通航線 ')+done.length+' / '+list.length
 $('picks').innerHTML=list.map(([e,s],i)=>'<button class="'+(job==i?'chosen':'')+'" onclick="pick('+i+')">'+e+' '+s+(done.includes(i)?' ✓':'')+'</button>').join('')
-let [e,s,g,x,y,q,k]=list[job],built=historyList.some(h=>h.id===k)
+let [e,s,g,x,y,q,k]=list[job]
+if(prod&&runs(job)){let r=units[g][2],delta=runs(job)%6
+let total=x*r+y+delta*q;x=Math.floor(total/r);y=total%r}
+let built=historyList.some(h=>h.id===k)
 if(prod){
 const [u,v]=units[g]
 activeTask={g,x,y,q,k,bonus:built?15:0,question:e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'，平均每箱要多久？'}
-$('order').innerHTML='<small>生產紀錄 · '+(built?data[k][0]+'加成 +15':'借用鎮公所設備')+'</small><br>'+e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'<br>平均每箱要多久？'
-$('action').textContent='核對工時　+'+q+' 箱 · 🪙 '+(25+activeTask.bonus)
+$('order').innerHTML='<small>'+reward()+' · '+names[g]+'</small><br>'+e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'<br>平均每箱要多久？'
+$('action').textContent='開始生產　+'+q+' 箱 · 🪙 '+(25+activeTask.bonus)
 }else{
 activeTask={total:y,each:q,unit:k,price:list[job][7],question:e+' '+s+' · 離港前還有 '+g+'，每批裝貨要 '+x+'。最多能裝幾批？'}
 $('order').innerHTML='<small>前往'+s+' · 每批 🪙 '+activeTask.price+'</small><br>離港前還有 '+g+'，每批裝貨要 '+x+'。最多能裝幾批？'
 $('action').textContent='安排裝船 · 每批可加賣 1 箱'
 }
-$('note').textContent=prod?'每箱貨都能帶到港口加賣。蓋好'+data[k][0]+'能增加收入。':'港口備有基本貨物。每加賣一箱小鎮商品，多賺 5 枚金幣。'
+$('note').textContent=prod?''+data[k][0]+(built?'加成 +15':'建好後自動升級')+' · 商品可出港加賣。':'港口備有基本貨物。每加賣一箱小鎮商品，多賺 5 枚金幣。'
 }
 function solve(){
 const {g,x,y,q,total,each}=activeTask
@@ -280,6 +291,9 @@ $('aid').open=true;guidance(0);$('desk').showModal();$('desk').scrollTop=0
 let values=[]
 function guidance(which){
 route=which;values=[]
+$('guide').nextElementSibling.hidden=mode==1&&!which
+$('message').textContent=''
+if(mode==1&&!which){steps();return}
 const {g,x,y,q,total,each,unit}=activeTask
 function box(v,label){let i=values.length;values.push([v,label]);return field('in'+i,label)}
 let html=''
@@ -303,7 +317,7 @@ let sol=solve()
 if(!sol.every((v,i)=>ok($('out'+i),v))){$('message').textContent=mode==1?'檢查大單位的餘數換算，再除以箱數。':'請先換成相同單位，再用總時間除以每批時間。';return}
 let bonus=0,text='',list=mode==1?town.done:town.ports
 if(!list.includes(job))list.push(job)
-if(mode==1){bonus=25+activeTask.bonus;town.stock+=activeTask.q;text=orders[job][1]+'入庫 +'+activeTask.q+' 箱'}
+if(mode==1){town.runs[job]=runs(job)+1;bonus=25+activeTask.bonus;town.stock+=activeTask.q;text='✨ '+effects[job]+' · '+(activeTask.bonus?levelName(activeTask.k):'入庫 +'+activeTask.q+'箱')}
 else{let used=Math.min(town.stock,sol[0]);town.stock-=used;bonus=sol[0]*activeTask.price+used*5;text='出港 '+sol[0]+' 批 · 加賣 '+used+' 箱'}
 town.coins+=bonus;writeTown();$('desk').close();panel();lastEvent=performance.now();eventMode=mode
 $('status').textContent=text+'　🪙 +'+bonus
@@ -316,7 +330,77 @@ oval(0,2,56,7,'#aff5ec');poly('#784936',-49,-11,49,-11,32,4,-30,4);rect(-3,-83,5
 if(has(1)){oval(157,158,50,15,'#718b84');poly('#fff6d6',135,153,146,85,166,85,178,153);rect(140,112,33,15,'#dd6040');rect(141,76,31,21,'#ffcb49');poly('#ce443b',131,76,182,76,156,54)}
 if(has(2)){let x=782+Math.sin(t/4500)*125;oval(x,535,31,37,'#e85450');oval(x,535,14,37,'#ffcf61');rect(x-9,572,18,13,'#884625')}
 if(mode==1){let spot=historyList.find(h=>h.id==activeTask.k),p=spot?lots[spot.cells[0]]:{x:500,y:390};c.font='36px sans-serif';c.fillText(orders[job][0],p.x-18,p.y-70+4*Math.sin(t/370))}
-if(dt<3){c.font='34px sans-serif';for(let i=0;i<7;i++)c.fillText(eventMode==1?'📦':'🪙',370+i*42,360-dt*82+Math.sin(i)*22)}
+if(dt<3){c.font='34px sans-serif';for(let i=0;i<7;i++)c.fillText(eventMode==1?orders[job][0]:'🪙',370+i*42,360-dt*82+Math.sin(i)*22)}
+}
+
+const effects=['遊園小火車','花海摩天輪','麵包配送車','海灣飛機','金穗收割車','木帆船','蜜蜂花園','天燈節','海上貨輪','草莓熱氣球']
+const styles=[['花園別墅','海景大樓'],['機械廠','科技中心'],['溫室','智慧農場'],['城堡','星光要塞'],['花園洋房','花之宮殿'],['甜點館','烘焙大樓'],['樹屋','森林城堡'],['蜂園','花園塔']]
+function runs(i){return town.runs[i]||0}
+function rank(k){return Math.min(2,orders.reduce((n,a,i)=>n+(a[6]==k?runs(i):0),0))}
+function levelName(k){return styles[k][rank(k)-1]||data[k][0]}
+function reward(){let k=orders[job][6];return !runs(job)?'解鎖 '+effects[job]:rank(k)<2?'升級 '+styles[k][1]:'★ '+effects[job]}
+function upgrade(x,y,k,z,lit,t){
+let n=rank(k)
+if(!n||z<1)return build(x,y,k,z,lit)
+c.save();c.translate(x,y)
+let tint=['#ed7253','#18979e','#78c67e','#7262be','#db619e','#e99f37','#268076','#e78d32'][k]
+tile(0,2,45,26,'#648876');tile(0,-1,44,25,'#ffedbd')
+if(k==2){
+for(let j=-1;j<=1;j++){
+c.save();c.translate(j*19,-j*10)
+poly('#4c9789',-17,-17,2,-26,17,-17,17,3,-2,13,-17,5)
+poly('#a9eee2',-17,-17,-1,-10,17,-17,1,-25)
+for(let i=0;i<3;i++)rect(-14+i*5,-14+i*2,3,17,'#fff8cb')
+c.restore()}
+if(n==2)icon('📡',0,-28,29)
+}else{
+let h=n==2?82:39
+poly('#fff4d8',-29,0,0,15,0,15-h,-29,-h)
+poly('#95c5c8',0,15,29,0,29,-h,0,15-h)
+for(let a=0;a<h-12;a+=17)for(let i=0;i<3;i++)for(let d of [-1,1])rect(d*(6+i*8)-3,-a-i*4-3,6,10,lit?'#fff28c':n==2?'#287495':'#4c8e93')
+tile(0,-h,34,18,tint)
+if(n==1){poly(tint,-34,-h,0,-h-26,0,18-h);poly('#923f53',0,-h-26,34,-h,0,18-h)}
+else {tile(0,-h-4,26,14,'#ffdf86');rect(-2,-h-30,4,27,'#34506b');poly(tint,2,-h-30,21,-h-25,2,-h-20)}
+if(k==3||k==6)for(let d of [-1,1]){rect(d*24-7,-h-14,14,h+13,'#d9d8ee');poly(tint,d*24-11,-h-14,d*24,-h-36,d*24+11,-h-14)}
+if(k==4||k==5||k==7)icon(['🌷','🥐','','🐝'][k-4],0,-h-8,25)
+}
+oval(-24,7,7,6,'#4fa075');oval(21,8,6,6,'#78af4f');c.restore()
+}
+function icon(s,x,y,size){c.save();c.font=size+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y);c.restore()}
+function festival(t){
+let a=t/1000,h=i=>runs(i)>0
+if(h(1)){c.save();c.translate(132,398);poly('#ffd679',-30,76,0,-12,30,76);oval(0,74,48,9,'#237670');c.strokeStyle='#fff3da';c.lineWidth=5;c.beginPath();c.arc(0,0,54,0,7);c.stroke()
+for(let i=0;i<8;i++){let b=i*Math.PI/4+a*.38,x=54*Math.cos(b),y=54*Math.sin(b);c.beginPath();c.moveTo(0,0);c.lineTo(x,y);c.stroke();oval(x,y,12,11,['#ff7563','#ffd45b','#38a7aa'][i%3]);rect(x-6,y-5,12,7,'#fff5dd')}oval(0,0,12,12,'#ef7660');c.restore()}
+if(h(0)){for(let i=0;i<4;i++){let p=Math.sin(a*.45-i*.19)*202;icon(i?'🚃':'🚂',500+p,355+p*.612,36)}}
+if(h(2)){let p=Math.cos(a*.57)*195;icon('🚚',500+p,355-p*.612,42)}
+if(h(3))icon('✈️',a*85%1150-70,236-a*85%1150*.18,68)
+if(h(4))icon('🚜',500+Math.sin(a)*88,355+Math.sin(a)*54,42)
+if(h(5))icon('⛵',205+Math.sin(a*.45)*130,562+Math.sin(a*2)*6,66)
+if(h(6))for(let i=0;i<4;i++)icon('🐝',292+Math.sin(a+i)*71,164+Math.cos(a*2+i)*32,25)
+if(h(7))for(let i=0;i<5;i++)icon('🏮',625+i*32,190-(a*24+i*42)%180,30)
+if(h(8))icon('🚢',857+Math.sin(a*.3)*76,455+Math.cos(a)*5,78)
+if(h(9)){let x=315+Math.cos(a*.4)*65,y=87+Math.sin(a)*12;oval(x,y,35,41,'#fa5473');oval(x,y,16,41,'#ffdc8d');rect(x-12,y+41,24,16,'#804434');icon('🍓',x,y,32)}
+}
+function steps(){
+let {x,y,g,q}=activeTask,[u,v,r]=units[g],m=x%q,w=m*r+y,d=Math.floor(x/q)
+let seq=[[x+' ÷ '+q+' ＝ ',d,u],[x+' − '+d+' × '+q+' ＝ ',m,u]]
+if(m)seq.push([m+' × '+r+' ＝ ',m*r,v],[m*r+' ＋ '+y+' ＝ ',w,v])
+seq.push([w+' ÷ '+q+' ＝ ',w/q,v])
+let i=0,trail=[],box=$('guide')
+function draw(){
+let done=i==seq.length
+box.innerHTML='<table><tr><td></td><td>'+u+'</td><td>'+v+'</td></tr><tr><td></td><td class="'+(!i?'now':'')+'">'+(i?d:'?')+'</td><td class="'+(i==seq.length-1?'now':'')+'">'+(done?w/q:'?')+'</td></tr><tr><td>'+q+'</td><td style="border-left:2px solid;border-top:2px solid">'+x+'</td><td style="border-top:2px solid">'+y+'</td></tr></table><div class="trail">'+trail.join('<br>')+'</div><div class="math" id=math></div>'
+if(done){$('message').textContent='';$('out0').value=d;$('out1').value=w/q;$('math').textContent='✓ '+d+u+w/q+v+'　可以交貨了！';$('deliver').focus();return}
+let [expr,val,label]=seq[i]
+$('math').innerHTML='<div style="font-size:15px">'+(i+1)+' / '+seq.length+'　'+(['每箱有幾'+u+'？','還剩幾'+u+'？','換成'+v,'合起來有幾'+v+'？'][i]||'每箱有幾'+v+'？')+'</div>'+expr+field('digit','第'+(i+1)+'步')+label+'<br><button id=advance>下一步 →</button><small role=status id=oops></small>'
+if(i===seq.length-1)$('math').firstChild.textContent=seq.length+' / '+seq.length+'　每箱有幾'+v+'？'
+$('advance').onclick=()=>{
+if(!ok($('digit'),val)){$('oops').textContent=i===0?'找出 '+q+' 的倍數，最接近且不超過 '+x:i===1?'先算 '+d+' × '+q+'，再從 '+x+' 扣掉。':'再算一次 '+expr.slice(0,-2);$('digit').select();return}
+trail.push(expr+val+label);i++;draw()}
+$('digit').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('advance').click()}}
+if(i){$('digit').focus();$('advance').scrollIntoView?.({block:'nearest'})}
+}
+draw()
 }
 
 load();homeMenu();requestAnimationFrame(frame)
