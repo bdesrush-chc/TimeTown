@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>時光小鎮 2.0｜建設・生產・貿易</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>時光小鎮 2.2｜建設・生產・貿易</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f3df;color:#234641;font: bold 17px system-ui,sans-serif}header,footer,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{padding:10px 3%;background:#fffced}h1,h2,p{margin:4px 0 10px}h1{font-size:27px;margin:0;letter-spacing:3px}small{font-size:14px;color:#52685f}.grow{flex:1}button,input,select{font:inherit;color:inherit;border-radius:13px;border:2px solid #d7ddc9;background:#fffef6;padding:9px;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{border-color:#e79c37}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}.primary,.chosen{background:#13695b;color:white;border-color:#13695b}.primary{box-shadow:0 4px #094b40;padding:12px 20px}.badge{background:#ffecaf;padding:8px 12px;border-radius:24px}main{display:grid;grid-template-columns:1fr 330px}section{background:#79d6db;position:relative;display:grid;place-items:center;min-width:0}canvas{width:100%;max-height:calc(100dvh - 130px);aspect-ratio:10/7;cursor:pointer;display:block}aside{padding:16px;background:#faf5df;display:flex;flex-direction:column;gap:10px}nav button{flex:1;padding:8px 2px}#jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#jobs button{font-size:17px;padding:8px 1px}#jobs b{display:block;font-size:28px}#info{background:#fffdf2;border-radius:16px;padding:13px;line-height:1.7}#n{width:72px;text-align:center}#status{position:absolute;top:12px;background:#163f40ed;color:white;border-radius:30px;padding:9px 18px;max-width:96%;text-align:center}dialog{width:min(475px,96%);background:#fffbed;color:inherit;border:0;border-radius:22px;padding:20px}dialog::backdrop{background:#103538a8}dialog input{width:83px;text-align:center;padding:6px;font-size:22px}table{width:100%;text-align:right;font-size:21px;border-collapse:collapse;margin:8px 0}td{padding:4px 10px}td:first-child{font-size:16px;text-align:left}td:nth-child(2){color:#176bab}td:nth-child(3){color:#a85314}tr.line{border-top:2px solid #31564f}#hint{background:#e6f2dc;padding:10px;border-radius:12px;line-height:1.7}#feedback{color:#a23c1d;margin:10px 0}#hint input{width:65px}#bar{height:8px;background:#ffbd4a;position:absolute;bottom:0;left:0}footer{font-size:14px}footer button{padding:6px} [hidden]{display:none!important}
 @media(max-width:850px){main{grid-template-columns:1fr}canvas{max-height:49dvh}aside{padding:10px;gap:7px}#jobs{grid-template-columns:repeat(4,1fr)}#jobs button{font-size:14px}#jobs b{font-size:21px}#info{padding:7px 10px}header{gap:5px}h1{font-size:21px}header small{display:none}#status{top:3px;font-size:14px;padding:5px 10px}body{font-size:16px}}
@@ -91,6 +91,13 @@ dialog>.row,dialog>p{grid-column:1/-1}
 #guide td{width:40%;padding:3px}#guide td:first-child{width:20%}
 #guide .now{background:#ffdc88;border-radius:8px}
 #guide .math small{display:block;font-size:15px;color:#9c401a}
+#atlasBox .row{position:sticky;top:-20px;background:#fffbed;padding:8px 0}
+#buildList article{border-radius:14px;background:#e7f3e6;padding:12px;margin:9px 0;line-height:1.9;font-size:15px}
+#buildList mark{background:#14695e;color:white;padding:3px;border-radius:5px}
+#buildList button,#order button{font-size:14px;padding:6px;background:#fff7df;border-color:#e7c784}
+#order button{float:right}#order{display:flow-root}
+#guide .math button{padding:7px}
+@media(max-width:420px){#desk{padding:10px}#guide,#aid{padding:6px}}
 </style>
 <header><h1>時光小鎮</h1><button id=chapter onclick="homeMenu()">🏡 建設 ▾</button><span class=grow></span><select id=slot aria-label="選擇存檔"></select><span id=score class=badge></span><button id=more aria-label="更多操作" aria-expanded="false">☰</button></header>
 <main><section><canvas id=map width=1600 height=1120 aria-label="小鎮地圖，可點選草地，也可使用自動選地"></canvas><div id=status role=status></div><div id=bar></div></section>
@@ -104,13 +111,15 @@ dialog>.row,dialog>p{grid-column:1/-1}
 <form id=form><p style="margin-top:14px">總工期</p><div class=row><input id=a inputmode=numeric aria-label="總工期大單位" maxlength=4><span id=u></span><input id=b inputmode=numeric aria-label="總工期小單位" maxlength=4><span id=v></span></div>
 <div id=feedback role=status></div><button class=primary style="width:100%">確認工期，開始施工</button></form></dialog>
 <dialog id=home aria-label="選章與商店">
-<div class=row><h2 class=grow>時光小鎮 <small>2.1</small></h2><button onclick="$('home').close()" aria-label="關閉">✕</button></div>
+<div class=row><h2 class=grow>時光小鎮 <small>2.2</small></h2><button onclick="$('home').close()" aria-label="關閉">✕</button></div>
 <p id=summary></p>
 <button class=card onclick="enter(0)">🏡　第一章　小小建築師<small>蓋房子 · 時間 × 整數　126–129 頁</small></button>
 <button class=card onclick="enter(1)">🏭　第二章　生產大亨<small>做商品，升級小鎮　130–132 頁</small></button>
 <button class=card onclick="enter(2)">🚢　番外篇　遠洋貿易<small>送貨出港 · 最多幾批？　133 頁</small></button>
 <p>海灣商店 <small>永久裝飾，不占土地</small></p><div id=shop></div>
 </dialog>
+<dialog id=atlasBox aria-label="建築進化圖鑑"><div class=row><h2 class=grow>建築進化圖鑑</h2><button onclick="this.closest('dialog').close()">關閉</button></div>
+<p>每完成一張對應委託，全鎮同類建築一起升級。兩次滿級，之後新蓋的也適用。</p><small>選商品接單 · ✓ 已解鎖景物</small><div id=buildList></div></dialog>
 <dialog id=desk aria-label="委託計算板">
 <div class=row><h2 class=grow>委託單</h2><button onclick="$('desk').close()" aria-label="關閉">✕</button></div>
 <p id=prompt></p>
@@ -265,7 +274,8 @@ let built=historyList.some(h=>h.id===k)
 if(prod){
 const [u,v]=units[g]
 activeTask={g,x,y,q,k,bonus:built?15:0,question:e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'，平均每箱要多久？'}
-$('order').innerHTML='<small>'+reward()+' · '+names[g]+'</small><br>'+e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'<br>平均每箱要多久？'
+let level=rank(k)
+$('order').innerHTML='<button onclick="atlas()">📖 圖鑑</button><b>'+levelName(k)+(level<2?' → '+styles[k][level]:' ★ 滿級')+' '+level+'/2</b><br><small>'+(!runs(job)?'解鎖 '+effects[job]:'✓ '+effects[job])+(built?'':' · 待建'+data[k][0])+'</small><br>'+e+' '+q+' 箱'+s+'共花 '+x+u+(y?y+v:'')+'，每箱多久？'
 $('action').textContent='開始生產　+'+q+' 箱 · 🪙 '+(25+activeTask.bonus)
 }else{
 activeTask={total:y,each:q,unit:k,price:list[job][7],question:e+' '+s+' · 離港前還有 '+g+'，每批裝貨要 '+x+'。最多能裝幾批？'}
@@ -293,7 +303,7 @@ function guidance(which){
 route=which;values=[]
 $('guide').nextElementSibling.hidden=mode==1&&!which
 $('message').textContent=''
-if(mode==1&&!which){steps();return}
+
 const {g,x,y,q,total,each,unit}=activeTask
 function box(v,label){let i=values.length;values.push([v,label]);return field('in'+i,label)}
 let html=''
@@ -303,7 +313,7 @@ html='<small>'+['1 時＝60 分','1 日＝24 時，1 時＝60 分','1 時＝3600
 let [u,v,r]=units[g],rem=x%q,w=rem*r+y,z=x*r+y
 $('method').innerHTML=['直式分配','先換成'+v].map((s,i)=>'<button class="'+(which==i?'chosen':'')+'" onclick="guidance('+i+')">'+s+'</button>').join('')
 if(which)html=x+' × '+r+' ＋ '+y+' ＝ '+box(z,'換成'+v)+v+'<br>÷ '+q+' ＝ '+box(z/q,'每箱'+v)+v+'<br>再除以 '+r+'，商是'+u+'，餘數是'+v+'。'
-else html='<small>先算'+u+'，剩下的換成'+v+'。1'+u+'＝'+r+v+'</small><table><tr><td></td><td>'+u+'</td><td>'+v+'</td></tr><tr><td></td><td>'+box(Math.floor(x/q),'商的'+u)+'</td><td>'+box(w/q,'商的'+v)+'</td></tr><tr><td>'+q+'</td><td style="border:solid 2px;border-width:2px 0 0 2px">'+x+'</td><td style="border-top:2px solid">'+y+'</td></tr></table>'+x+' ÷ '+q+' 剩 '+box(rem,'剩餘'+u)+u+'<br>剩下的'+u+'數 × '+r+' ＋ '+y+' ＝ '+box(w,'合計'+v)+v+'<br>把合計的'+v+'再除以 '+q+'，填回上方。'
+else {steps();return}
 }
 $('guide').innerHTML=html;$('message').textContent=''
 }
@@ -315,12 +325,12 @@ $('message').textContent='計算正確！請填下方答案。';$('out0').focus(
 function completeOrder(){
 let sol=solve()
 if(!sol.every((v,i)=>ok($('out'+i),v))){$('message').textContent=mode==1?'檢查大單位的餘數換算，再除以箱數。':'請先換成相同單位，再用總時間除以每批時間。';return}
-let bonus=0,text='',list=mode==1?town.done:town.ports
+let before=mode==1?rank(activeTask.k):0;let bonus=0,text='',list=mode==1?town.done:town.ports
 if(!list.includes(job))list.push(job)
 if(mode==1){town.runs[job]=runs(job)+1;bonus=25+activeTask.bonus;town.stock+=activeTask.q;text='✨ '+effects[job]+' · '+(activeTask.bonus?levelName(activeTask.k):'入庫 +'+activeTask.q+'箱')}
 else{let used=Math.min(town.stock,sol[0]);town.stock-=used;bonus=sol[0]*activeTask.price+used*5;text='出港 '+sol[0]+' 批 · 加賣 '+used+' 箱'}
 town.coins+=bonus;writeTown();$('desk').close();panel();lastEvent=performance.now();eventMode=mode
-$('status').textContent=text+'　🪙 +'+bonus
+if(mode==1&&before<2)text='🎉 '+(activeTask.bonus?'全鎮'+data[activeTask.k][0]+'升級為':'已解鎖 ')+levelName(activeTask.k);$('status').textContent=text+'　🪙 +'+bonus
 }
 function harbor(t){
 let dt=(t-lastEvent)/1000,has=i=>town.items.includes(i)
@@ -381,27 +391,64 @@ if(h(7))for(let i=0;i<5;i++)icon('🏮',625+i*32,190-(a*24+i*42)%180,30)
 if(h(8))icon('🚢',857+Math.sin(a*.3)*76,455+Math.cos(a)*5,78)
 if(h(9)){let x=315+Math.cos(a*.4)*65,y=87+Math.sin(a)*12;oval(x,y,35,41,'#fa5473');oval(x,y,16,41,'#ffdc8d');rect(x-12,y+41,24,16,'#804434');icon('🍓',x,y,32)}
 }
+function atlas(){
+$('buildList').innerHTML=data.map(([name,emoji],k)=>{
+let level=rank(k),count=historyList.filter(h=>h.id===k).reduce((a,h)=>a+h.cells.length,0)
+return '<article><b>'+emoji+' '+name+' · '+count+' 座</b><small>　'+level+'/2</small><div>'+[name,...styles[k]].map((v,i)=>i===level?'<mark>'+v+'</mark>':v).join(' → ')+'</div>'+orders.map(([e,s,,,,,target],i)=>target!==k?'':'<button onclick="pick('+i+');document.getElementById(\'atlasBox\').close()">'+e+s+' · '+effects[i]+(runs(i)?' ✓':'')+'</button>').join('')+'</article>'
+}).join('')
+$('atlasBox').showModal();$('atlasBox').scrollTop=0
+}
 function steps(){
-let {x,y,g,q}=activeTask,[u,v,r]=units[g],m=x%q,w=m*r+y,d=Math.floor(x/q)
-let seq=[[x+' ÷ '+q+' ＝ ',d,u],[x+' − '+d+' × '+q+' ＝ ',m,u]]
-if(m)seq.push([m+' × '+r+' ＝ ',m*r,v],[m*r+' ＋ '+y+' ＝ ',w,v])
-seq.push([w+' ÷ '+q+' ＝ ',w/q,v])
-let i=0,trail=[],box=$('guide')
+const {x,y,g,q}=activeTask,[u,v,r]=units[g],m=x%q,w=m*r+y,d=Math.floor(x/q)
+const seq=[
+['商',x+' ÷ '+q,d,'先算整'+u+'，找不超過 '+x+' 的最大 '+q+' 的倍數。'],
+['乘',q+' × '+d,q*d,'把除數和剛填的商相乘。'],
+['減',x+' − '+q*d,m,'剩下的'+u+'數要小於 '+q+'。']]
+if(m)seq.push(['換',m+' × '+r,m*r,'1'+u+'等於 '+r+v+'。'],['加',y+' ＋ '+m*r,w,'原來的'+v+'數也要加進去。'])
+seq.push(['除',w+' ÷ '+q,w/q,'把合計的'+v+'數平均分給 '+q+' 箱。'])
+let i=0
 function draw(){
-let done=i==seq.length
-box.innerHTML='<table><tr><td></td><td>'+u+'</td><td>'+v+'</td></tr><tr><td></td><td class="'+(!i?'now':'')+'">'+(i?d:'?')+'</td><td class="'+(i==seq.length-1?'now':'')+'">'+(done?w/q:'?')+'</td></tr><tr><td>'+q+'</td><td style="border-left:2px solid;border-top:2px solid">'+x+'</td><td style="border-top:2px solid">'+y+'</td></tr></table><div class="trail">'+trail.join('<br>')+'</div><div class="math" id=math></div>'
-if(done){$('message').textContent='';$('out0').value=d;$('out1').value=w/q;$('math').textContent='✓ '+d+u+w/q+v+'　可以交貨了！';$('deliver').focus();return}
-let [expr,val,label]=seq[i]
-$('math').innerHTML='<div style="font-size:15px">'+(i+1)+' / '+seq.length+'　'+(['每箱有幾'+u+'？','還剩幾'+u+'？','換成'+v,'合起來有幾'+v+'？'][i]||'每箱有幾'+v+'？')+'</div>'+expr+field('digit','第'+(i+1)+'步')+label+'<br><button id=advance>下一步 →</button><small role=status id=oops></small>'
-if(i===seq.length-1)$('math').firstChild.textContent=seq.length+' / '+seq.length+'　每箱有幾'+v+'？'
+let done=i===seq.length,blue='#145f98',brown='#924a12',red='#b22f25',ink='#214c47',s=''
+function line(x,y,X,Y,col=ink){s+='<path stroke="'+col+'" stroke-width="1.8" d="M'+x+' '+y+'L'+X+' '+Y+'"/>'}
+function num(x,y,n,col=ink){s+='<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="end">'+n+'</text>'}
+function put(j,x,y,col){if(i>j)num(x,y,seq[j][2],col);else if(i===j){s+='<rect x="'+(x-47)+'" y="'+(y-19)+'" width="51" height="23" rx="5" fill="#ffe19a" stroke="#bc7511"/>';num(x-16,y,'?',ink)}}
+num(102,19,u,blue);num(248,19,v,brown)
+put(0,102,45,blue);put(seq.length-1,248,45,brown)
+line(48,51,264,51);s+='<path d="M48 51 Q58 62 48 78" fill="none" stroke="'+ink+'" stroke-width="2"/>'
+num(37,73,q);num(102,73,x,blue);num(248,73,y,brown)
+put(1,102,101,blue);if(i>=2)line(51,107,258,107)
+put(2,102,132,blue)
+if(m&&i>=3){
+line(108,124,185,94,red);line(185,94,174,93,red);line(185,94,179,103,red)
+put(3,248,101,red);put(4,248,132,brown)
+if(i>3){num(171,151,'× '+r,red);num(188,100,'+',red)}
+}else if(!m&&i>=3)num(248,132,y,brown)
+let bottom=i<2?109:158
+if(done){
+let a=String(w),b=String(w/q),n=a.length-b.length+1,z=+a.slice(0,n),yy=158
+for(let j=0;j<b.length;j++){
+let right=248-13*(b.length-1-j),p=Number(b[j])*q
+num(right,yy,p,brown);line(right-46,yy+5,right+4,yy+5)
+z-=p;yy+=26
+if(j+1<b.length)z=z*10+Number(a[n+j])
+num(j+1<b.length?right+13:right,yy,z,brown);yy+=26
+}
+bottom=yy-16
+}
+$('guide').innerHTML='<svg role="img" aria-label="直式 '+x+u+y+v+' 除以 '+q+'" viewBox="0 0 285 '+bottom+'" style="display:block;width:100%;max-width:300px;margin:auto;font:bold 21px monospace">'+s+'</svg><div class="math" id=math></div>'
+if(done){
+$('out0').value=d;$('out1').value=w/q;$('message').textContent=''
+$('math').textContent='✓ 每箱 '+d+u+w/q+v
+$('deliver').focus();return}
+let [tag,expr,val,hint]=seq[i]
+$('math').innerHTML='<div style="font-size:15px">'+(i+1)+' / '+seq.length+'　'+tag+' · '+(i<3?u:v)+'</div>'+expr+' ＝ '+field('digit',expr)+'<button id=advance>確認</button><small role=status id=oops></small>'
 $('advance').onclick=()=>{
-if(!ok($('digit'),val)){$('oops').textContent=i===0?'找出 '+q+' 的倍數，最接近且不超過 '+x:i===1?'先算 '+d+' × '+q+'，再從 '+x+' 扣掉。':'再算一次 '+expr.slice(0,-2);$('digit').select();return}
-trail.push(expr+val+label);i++;draw()}
+if(!ok($('digit'),val)){$('oops').textContent=hint;$('digit').select();return}
+i++;draw()}
 $('digit').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('advance').click()}}
-if(i){$('digit').focus();$('advance').scrollIntoView?.({block:'nearest'})}
+if(i)$('digit').focus()
 }
 draw()
 }
-
 load();homeMenu();requestAnimationFrame(frame)
 </script></html>
